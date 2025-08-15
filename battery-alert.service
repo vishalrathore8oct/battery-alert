@@ -1,0 +1,14 @@
+[Unit]
+Description=Battery Alert Service
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/home/vishalrathore8oct/battery-alert/venv/bin/python /home/vishalrathore8oct/battery-alert/battery_alert.py
+Restart=on-failure
+User=vishalrathore8oct
+Environment=DISPLAY=:0
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+
+[Install]
+WantedBy=default.target
